@@ -126,37 +126,37 @@
 
 typedef union {
     struct {
-        unsigned k1:1;
-        unsigned k2:1;
-        unsigned k3:1;
-        unsigned k4:1;
-        unsigned k5:1;
-        unsigned k6:1;
-        unsigned k7:1;
-        unsigned k8:1;
+        unsigned k1: 1;
+        unsigned k2: 1;
+        unsigned k3: 1;
+        unsigned k4: 1;
+        unsigned k5: 1;
+        unsigned k6: 1;
+        unsigned k7: 1;
+        unsigned k8: 1;
     };
     unsigned char CHAR;
 } key_var;
 
 struct cal_struct {
-	int32_t	adc_z_offset;
-	int32_t	adc_step;
-	double	v_1V_offset;
-	double	v_1V_gain;
-	double	v_10V_offset;
-	double	v_10V_gain;
-	double	v_100V_offset;
-	double	v_100V_gain;
-	double	r_1k_offset;
-	double	r_1k_gain;
-	double	r_10k_offset;
-	double	r_10k_gain;
-	double	r_100k_offset;
-	double	r_100k_gain;
-	double	r_1M_offset;
-	double	r_1M_gain;
-	double	r_10M_offset;
-	double	r_10M_gain;
+    int32_t	adc_z_offset;
+    int32_t	adc_step;
+    double	v_1V_offset;
+    double	v_1V_gain;
+    double	v_10V_offset;
+    double	v_10V_gain;
+    double	v_100V_offset;
+    double	v_100V_gain;
+    double	r_1k_offset;
+    double	r_1k_gain;
+    double	r_10k_offset;
+    double	r_10k_gain;
+    double	r_100k_offset;
+    double	r_100k_gain;
+    double	r_1M_offset;
+    double	r_1M_gain;
+    double	r_10M_offset;
+    double	r_10M_gain;
 };
 
 void adc_init (void);
