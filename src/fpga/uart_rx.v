@@ -1,14 +1,11 @@
-
-
-
 module uart_rx(
-			input uart_rx_bclk, 
-			output reg [7:0] uart_rx_data,
-			input uart_rx_pin_raw,
-			output reg uart_rx_rdy,
-			input uart_rx_clr,
-			output reg uart_rx_dbg
-		);
+    input uart_rx_bclk, 
+    output reg [7:0] uart_rx_data,
+    input uart_rx_pin_raw,
+    output reg uart_rx_rdy,
+    input uart_rx_clr,
+    output reg uart_rx_dbg
+);
 		
 reg uart_rx_pin_tmp, uart_rx_pin;
 reg[2:0] uart_rx_state;
@@ -17,7 +14,6 @@ reg[4:0] uart_rx_bit;
 reg[4:0] uart_rx_zero_cnt;
 reg[7:0] uart_rx_tmp;
 reg rx_pin_state;
-
 
 always @(posedge uart_rx_bclk)
 	begin
@@ -46,7 +42,6 @@ always @(posedge uart_rx_bclk)
 			begin
 			uart_rx_cnt<=0;
 			end
-			
 		end
 	if (uart_rx_state==1)
 		begin

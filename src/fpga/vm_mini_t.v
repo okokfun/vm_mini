@@ -1,8 +1,8 @@
 module vm_mini_t(
-			mclk, comp_ext, con_start, si_dat,
-			sw_in, sw_up, sw_dn, sw_rst, sw_vref, sw_vref_n, so_dat, vref_su,
-			deb_0,deb_1,deb_2
-		);
+    mclk, comp_ext, con_start, si_dat,
+    sw_in, sw_up, sw_dn, sw_rst, sw_vref, sw_vref_n, so_dat, vref_su,
+    deb_0,deb_1,deb_2
+);
 
 input mclk,comp_ext, con_start,si_dat;
 output sw_in, sw_up,sw_dn,sw_rst,sw_vref,sw_vref_n,so_dat, vref_su;
@@ -95,7 +95,8 @@ begin
 	if (cstart_slow==0)
 		begin
 		state <= 19;
-		end	
+		end
+	
 	if (state==0)
 	begin
 		if (cnt_stat==0)

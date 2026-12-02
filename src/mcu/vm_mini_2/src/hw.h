@@ -1,26 +1,25 @@
 #include "stm32l1xx.h"
 
-
 #define	RX_MSG_LEN	10
 
-#define		CAL_PREDEF_1VO		- 0.000070
-#define		CAL_PREDEF_1VG		0.9838070
-#define		CAL_PREDEF_10VO		- 0.00004
-#define		CAL_PREDEF_10VG		0.9838573
-#define		CAL_PREDEF_100VO	- 0.0009
-#define		CAL_PREDEF_100VG	0.9839094
-#define		CAL_PREDEF_1KO		- 0.001
-#define		CAL_PREDEF_1KG		0.9379245
-#define		CAL_PREDEF_10KO		- 0.0000
-#define		CAL_PREDEF_10KG		0.9380175
-#define		CAL_PREDEF_100KO	- 0.0000
-#define		CAL_PREDEF_100KG	0.9381589
-#define		CAL_PREDEF_1MO		- 0.0006
-#define		CAL_PREDEF_1MG		0.9381589
-#define		CAL_PREDEF_10MO		- 0.000
-#define		CAL_PREDEF_10MG		0.9381589
-#define		CAL_PREDEF_NZO		-170.0
-#define		CAL_PREDEF_STEP		38500
+#define	CAL_PREDEF_1VO		- 0.000070
+#define	CAL_PREDEF_1VG		0.9838070
+#define	CAL_PREDEF_10VO		- 0.00004
+#define	CAL_PREDEF_10VG		0.9838573
+#define	CAL_PREDEF_100VO	- 0.0009
+#define	CAL_PREDEF_100VG	0.9839094
+#define	CAL_PREDEF_1KO		- 0.001
+#define	CAL_PREDEF_1KG		0.9379245
+#define	CAL_PREDEF_10KO		- 0.0000
+#define	CAL_PREDEF_10KG		0.9380175
+#define	CAL_PREDEF_100KO	- 0.0000
+#define	CAL_PREDEF_100KG	0.9381589
+#define	CAL_PREDEF_1MO		- 0.0006
+#define	CAL_PREDEF_1MG		0.9381589
+#define	CAL_PREDEF_10MO		- 0.000
+#define	CAL_PREDEF_10MG		0.9381589
+#define	CAL_PREDEF_NZO		-170.0
+#define	CAL_PREDEF_STEP		38500
 
 #define	MEAS_VOLT			0
 #define	MEAS_OHM			1
@@ -32,7 +31,6 @@
 #define	RUN_STATE_SHDN		0
 #define	RUN_STATE_RUN_ENTRY	1
 #define	RUN_STATE_RUN		2
-
 
 #define	SR_CLK_H	X_D1_H
 #define	SR_CLK_L	X_D1_L
@@ -58,7 +56,6 @@
 #define	SR_M3B		0x0002
 #define	SR_M3A		0x0001
 #define	SR_INVERT_MASK	0xFFFF
-
 
 #define	PE_A_NUM	12
 #define	PE_A_MASK	(1<<PE_A_NUM)
@@ -127,25 +124,21 @@
 #define	K_K6_MASK	(1<<K_K6_NUM)
 #define	K_K6_R		(GPIOA->IDR&K_K6_MASK)
 
+typedef union {
+    struct {
+        unsigned k1:1;
+        unsigned k2:1;
+        unsigned k3:1;
+        unsigned k4:1;
+        unsigned k5:1;
+        unsigned k6:1;
+        unsigned k7:1;
+        unsigned k8:1;
+    };
+    unsigned char CHAR;
+} key_var;
 
-typedef union
-{
-struct
- {
-    unsigned k1:1;
-    unsigned k2:1;
-    unsigned k3:1;
-    unsigned k4:1;
-    unsigned k5:1;
-    unsigned k6:1;
-    unsigned k7:1;
- 	unsigned k8:1;
- };
-unsigned char CHAR;
-}key_var;
-
-struct cal_struct
-	{
+struct cal_struct {
 	int32_t	adc_z_offset;
 	int32_t	adc_step;
 	double	v_1V_offset;
@@ -164,8 +157,7 @@ struct cal_struct
 	double	r_1M_gain;
 	double	r_10M_offset;
 	double	r_10M_gain;
-	};
-
+};
 
 void adc_init (void);
 void adc_uninit (void);

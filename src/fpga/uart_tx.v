@@ -1,11 +1,11 @@
 
 module uart_tx(
-			input uart_tx_bclk, 
-			input uart_tx_start,
-			input [7:0] uart_tx_data,
-			output reg uart_tx_pin,
-			output reg uart_tx_busy
-		);
+    input uart_tx_bclk, 
+    input uart_tx_start,
+    input [7:0] uart_tx_data,
+    output reg uart_tx_pin,
+    output reg uart_tx_busy
+);
 reg[2:0] uart_tx_state;
 reg[2:0] uart_tx_bit;
 
