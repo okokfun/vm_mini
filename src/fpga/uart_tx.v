@@ -46,5 +46,5 @@ always @(posedge uart_tx_bclk)
             begin
                 uart_tx_busy<=0;
             end	
-	end		
+    end		
 endmodule
