@@ -9,7 +9,7 @@ reg[2:0] uart_tx_state;
 reg[2:0] uart_tx_bit;
 
 always @(posedge uart_tx_bclk)
-	begin
+    begin
         if (uart_tx_start==1)
             begin
                 uart_tx_state<=0;
