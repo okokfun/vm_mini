@@ -67,8 +67,8 @@ int main(void) {
             D_BK_L;
         }
         if (on_state==RUN_STATE_RUN_ENTRY) {
-        	  if (k1_cnt>5) NVIC_SystemReset();
-        	  if (K_K1_R==1) on_state =                                RUN_STATE_SHDN;
+        	if (k1_cnt>5) NVIC_SystemReset();
+        	if (K_K1_R==1) on_state =                                RUN_STATE_SHDN;
         }
         if (on_state == RUN_STATE_RUN)	{
             main_loop_content();
@@ -77,15 +77,15 @@ int main(void) {
             }
         }
         if (TIM7->SR) {
-        	TIM7->SR = 0;
-        	if (on_state == RUN_STATE_RUN)         bat_volt = get_bat_volt();
-        	keys_new.CHAR = 0;
+            TIM7->SR = 0;
+            if (on_state == RUN_STATE_RUN) bat_volt = get_bat_volt();
+            keys_new.CHAR = 0;
             if (K_K1_R==0) {
-            	keys_new.k1 = 1;
-            	k1_cnt++;
+              keys_new.k1 = 1;
+              k1_cnt++;
             }
             else
-            	k1_cnt=0;
+              k1_cnt = 0;
             if (K_K2_R==0) keys_new.k2 = 1;
             if (K_K3_R==0) keys_new.k3 = 1;
             if (K_K4_R==0) keys_new.k4 = 1;
