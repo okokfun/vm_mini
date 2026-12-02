@@ -174,36 +174,36 @@ int main(void) {
 	    		}
 	    	}
 	    	if (keys.k5) {
-	    		keys.k5 = 0;
-	    		lcd_update = 1;
-	    		if (shift==1) {
-	    			if (it_array_ptr>0) it_array_ptr--;
-	    			if (it_array[it_array_ptr]==0) it_array_ptr--;
-	    			it = it_array[it_array_ptr];
-	    			it_update=1;
-	    		}
-	    		else {
-	    			relative_act = 0;
-	    			if (meas_type==MEAS_VOLT) {
-	    				if (meas_range>0) meas_range--;
-	    				if (meas_range>=MEAS_VOLT_RN) meas_range--;
-	    			}
-	    			if (meas_type==MEAS_OHM) {
-	    				if (meas_range>0) meas_range--;
-	    				if (meas_range>=MEAS_OHM_RN) meas_range--;
-	    			}
-	    			if (meas_type==MEAS_DIO) {
-	    				if (meas_range>0) meas_range--;
-	    				if (meas_range>=MEAS_DIO_RN) meas_range--;
-	    			}
-	    		}
+                keys.k5 = 0;
+                lcd_update = 1;
+                if (shift==1) {
+                    if (it_array_ptr>0) it_array_ptr--;
+                    if (it_array[it_array_ptr]==0) it_array_ptr--;
+                    it = it_array[it_array_ptr];
+                    it_update=1;
+                }
+                else {
+                    relative_act = 0;
+                    if (meas_type==MEAS_VOLT) {
+                        if (meas_range>0) meas_range--;
+                        if (meas_range>=MEAS_VOLT_RN) meas_range--;
+                    }
+                    if (meas_type==MEAS_OHM) {
+                        if (meas_range>0) meas_range--;
+                        if (meas_range>=MEAS_OHM_RN) meas_range--;
+                    }
+                    if (meas_type==MEAS_DIO) {
+                        if (meas_range>0) meas_range--;
+                        if (meas_range>=MEAS_DIO_RN) meas_range--;
+                    }
+                }
 	    	}
 	    }
     }
 }
 
 void main_loop_content (void) {
-	uint16_t i;
+    uint16_t i;
     if (it_update == 1) {  // integration time update
         it_update = 0;
         it_adc = it_array_adc[it_array_ptr];
@@ -223,39 +223,39 @@ void main_loop_content (void) {
     	lcd_update = 0;
     	fill_disp_buff(0);
     	if (relative_act==1)
-    		strncat(meas_disp_arr," R",2);	//if relative mode is on, display R to notice user
+            strncat(meas_disp_arr," R",2);	//if relative mode is on, display R to notice user
     	else
-    		strncat(meas_disp_arr,"  ",2);
+            strncat(meas_disp_arr,"  ",2);
     	if (meas_type==MEAS_VOLT) {
-			print_str(meas_disp_arr,0,0,BIG,0);
-    		if (meas_range==0) strcpy(disp_msg,"Range: 1V");
-    		if (meas_range==1) strcpy(disp_msg,"Range: 10V");
-    		if (meas_range==2) strcpy(disp_msg,"Range: 100V");
-			print_str(disp_msg,2,0,SMALL,0);
-			if (meas_range==2) strcpy(disp_msg,"Ri=10M");
-			else {
-				if (input_res==0) strcpy(disp_msg,"Ri=1M");
-				if (input_res==1) strcpy(disp_msg,"Ri=10M");
-				if (input_res==2) strcpy(disp_msg,"Ri>1G");
-			}
-			print_str(disp_msg,2,70,SMALL,0);
+            print_str(meas_disp_arr,0,0,BIG,0);
+            if (meas_range==0) strcpy(disp_msg,"Range: 1V");
+            if (meas_range==1) strcpy(disp_msg,"Range: 10V");
+            if (meas_range==2) strcpy(disp_msg,"Range: 100V");
+            print_str(disp_msg,2,0,SMALL,0);
+            if (meas_range==2) strcpy(disp_msg,"Ri=10M");
+            else {
+                if (input_res==0) strcpy(disp_msg,"Ri=1M");
+                if (input_res==1) strcpy(disp_msg,"Ri=10M");
+                if (input_res==2) strcpy(disp_msg,"Ri>1G");
+            }
+            print_str(disp_msg,2,70,SMALL,0);
     	}
     	if (meas_type==MEAS_OHM) {
-			print_str(meas_disp_arr,0,0,BIG,0);
-    		if (meas_range==0) strcpy(disp_msg,"Range: 1kOhm");
-    		if (meas_range==1) strcpy(disp_msg,"Range: 10kOhm");
-    		if (meas_range==2) strcpy(disp_msg,"Range: 100kOhm");
-    		if (meas_range==3) strcpy(disp_msg,"Range: 1MOhm");
-    		if (meas_range==4) strcpy(disp_msg,"Range: 10MOhm");
-			print_str(disp_msg,2,0,SMALL,0);
+            print_str(meas_disp_arr,0,0,BIG,0);
+            if (meas_range==0) strcpy(disp_msg,"Range: 1kOhm");
+            if (meas_range==1) strcpy(disp_msg,"Range: 10kOhm");
+            if (meas_range==2) strcpy(disp_msg,"Range: 100kOhm");
+            if (meas_range==3) strcpy(disp_msg,"Range: 1MOhm");
+            if (meas_range==4) strcpy(disp_msg,"Range: 10MOhm");
+            print_str(disp_msg,2,0,SMALL,0);
     	}
     	if (meas_type==MEAS_DIO) {
-			print_str(meas_disp_arr,0,0,BIG,0);
-    		if (meas_range==0) strcpy(disp_msg,"Range: 1mA");
-    		if (meas_range==1) strcpy(disp_msg,"Range: 100uA");
-    		if (meas_range==2) strcpy(disp_msg,"Range: 10uA");
-    		if (meas_range==3) strcpy(disp_msg,"Range: 1uA");
-			print_str(disp_msg,2,0,SMALL,0);
+            print_str(meas_disp_arr,0,0,BIG,0);
+            if (meas_range==0) strcpy(disp_msg,"Range: 1mA");
+            if (meas_range==1) strcpy(disp_msg,"Range: 100uA");
+            if (meas_range==2) strcpy(disp_msg,"Range: 10uA");
+            if (meas_range==3) strcpy(disp_msg,"Range: 1uA");
+            print_str(disp_msg,2,0,SMALL,0);
     	}
     	if (meas_count&0x01) print_str("_",0,120,BIG,0);	//blinky jumpy thing in ADC rhythm
     	else print_str("-",0,120,BIG,0);
@@ -268,11 +268,11 @@ void main_loop_content (void) {
     }
 
     if (lcd_update==2) {
-    	lcd_update = 0;
-    	if (shift==1) print_str("2nd",3,114,SMALL,1);
-    	else if (shift==2) print_str("3rd",3,114,SMALL,1);
-    	else print_str("     ",3,114,SMALL,0);
-    	refresh_lcd_line(3,114);
+        lcd_update = 0;
+        if (shift==1) print_str("2nd",3,114,SMALL,1);
+        else if (shift==2) print_str("3rd",3,114,SMALL,1);
+        else print_str("     ",3,114,SMALL,0);
+        refresh_lcd_line(3,114);
     }
 
     if (rx_flag == 1) {  // adc result (raw packet from FPGA) is here, decide
@@ -567,9 +567,9 @@ double get_voltage (uint8_t * adc_arrray, uint8_t it_adc, float cf) {
     adc_rundown = (((uint16_t)(adc_arrray[4]))<<8)+(((uint16_t)(adc_arrray[5]))<<0);
     adc_x = (adc_arrray[2]&0x80)>>7;
     if (adc_x==1)
-    	tmp1 = adc_rundown+(cal_data.adc_z_offset);
+        tmp1 = adc_rundown+(cal_data.adc_z_offset);
     else
-    	tmp1 = -adc_rundown;
+        tmp1 = -adc_rundown;
     tmp2 = (adc_total+1)/2;
     tmp2 = tmp2-adc_up;
     tmp2 = tmp2*cal_data.adc_step;
@@ -589,15 +589,15 @@ void TIM6_IRQHandler(void) {
     TIM6->CR1=0x0000;
     NVIC_DisableIRQ(TIM6_IRQn);
     if (rx_msg_ptr==6) {					//once guard timer expired and there is 6 characters in
-										//buffer, we have new ADC result
-		rx_flag=1;
-		adc_data[0]=rx_msg[0];
-		adc_data[1]=rx_msg[1];
-		adc_data[2]=rx_msg[2];
-		adc_data[3]=rx_msg[3];
-		adc_data[4]=rx_msg[4];
-		adc_data[5]=rx_msg[5];
-	}
+										    //buffer, we have new ADC result
+        rx_flag=1;
+        adc_data[0]=rx_msg[0];
+        adc_data[1]=rx_msg[1];
+        adc_data[2]=rx_msg[2];
+        adc_data[3]=rx_msg[3];
+        adc_data[4]=rx_msg[4];
+        adc_data[5]=rx_msg[5];
+    }
     rx_msg_ptr=0;
 }
 
