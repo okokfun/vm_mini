@@ -70,13 +70,11 @@ int main(void) {
 
         if (on_state == RUN_STATE_RUN_ENTRY) {
             if (k1_cnt > 5) NVIC_SystemReset();
-
-            if (K_K1_R == 1) on_state =                                RUN_STATE_SHDN;
+            if (K_K1_R == 1) on_state = RUN_STATE_SHDN;
         }
 
         if (on_state == RUN_STATE_RUN)	{
             main_loop_content();
-
             if (k1_cnt > 5) {
                 if (shift == 1) on_state = 0;
             }
@@ -84,11 +82,9 @@ int main(void) {
 
         if (TIM7->SR) {
             TIM7->SR = 0;
-
             if (on_state == RUN_STATE_RUN) bat_volt = get_bat_volt();
 
             keys_new.CHAR = 0;
-
             if (K_K1_R == 0) {
                 keys_new.k1 = 1;
                 k1_cnt++;
@@ -96,13 +92,9 @@ int main(void) {
                 k1_cnt = 0;
 
             if (K_K2_R == 0) keys_new.k2 = 1;
-
             if (K_K3_R == 0) keys_new.k3 = 1;
-
             if (K_K4_R == 0) keys_new.k4 = 1;
-
             if (K_K5_R == 0) keys_new.k5 = 1;
-
             if (K_K6_R == 0) keys_new.k6 = 1;
 
             keys.CHAR = keys.CHAR | ((keys_new.CHAR ^ keys_old.CHAR)&keys_new.CHAR);
@@ -114,11 +106,9 @@ int main(void) {
                 D_BK_H;
             else
                 D_BK_L;
-
             //keys handling. due to a lot of alternative functions the code gets hairy quite a bit
             if (keys.k1) {
                 keys.k1 = 0;
-
                 if (on_state == RUN_STATE_RUN)
                     if (shift == 0) {
                         if (bklt == 0) bklt = 1;
@@ -132,12 +122,10 @@ int main(void) {
 
                 if (shift == 1) {
                     input_res++;
-
                     if (input_res == MEAS_IR_RN) input_res = 0;
                 } else if (shift == 2) {
                     if (relative_act == 1) relative_act = 0;
                     else relative_act = 1;
-
                     relative_val = adc_in;
                 } else {
                     meas_type = MEAS_VOLT;
@@ -164,7 +152,6 @@ int main(void) {
             if (keys.k4) {
                 keys.k4 = 0;
                 lcd_update = 2;
-
                 if (shift == 0) shift = 1;
                 else if (shift == 1) shift = 2;
                 else shift = 0;
@@ -176,28 +163,20 @@ int main(void) {
 
                 if (shift == 1) {
                     it_array_ptr++;
-
                     if (it_array[it_array_ptr] == 0) it_array_ptr--;
-
                     it_update = 1;
                 } else {
                     relative_act = 0;
-
                     if (meas_type == MEAS_VOLT) {
                         meas_range++;
-
                         if (meas_range >= MEAS_VOLT_RN) meas_range--;
                     }
-
                     if (meas_type == MEAS_OHM) {
                         meas_range++;
-
                         if (meas_range >= MEAS_OHM_RN) meas_range--;
                     }
-
                     if (meas_type == MEAS_DIO) {
                         meas_range++;
-
                         if (meas_range >= MEAS_DIO_RN) meas_range--;
                     }
                 }
@@ -209,29 +188,23 @@ int main(void) {
 
                 if (shift == 1) {
                     if (it_array_ptr > 0) it_array_ptr--;
-
                     if (it_array[it_array_ptr] == 0) it_array_ptr--;
-
                     it = it_array[it_array_ptr];
                     it_update = 1;
                 } else {
                     relative_act = 0;
-
                     if (meas_type == MEAS_VOLT) {
                         if (meas_range > 0) meas_range--;
-
                         if (meas_range >= MEAS_VOLT_RN) meas_range--;
                     }
 
                     if (meas_type == MEAS_OHM) {
                         if (meas_range > 0) meas_range--;
-
                         if (meas_range >= MEAS_OHM_RN) meas_range--;
                     }
 
                     if (meas_type == MEAS_DIO) {
                         if (meas_range > 0) meas_range--;
-
                         if (meas_range >= MEAS_DIO_RN) meas_range--;
                     }
                 }
@@ -272,9 +245,7 @@ void main_loop_content (void) {
             print_str(meas_disp_arr, 0, 0, BIG, 0);
 
             if (meas_range == 0) strcpy(disp_msg, "Range: 1V");
-
             if (meas_range == 1) strcpy(disp_msg, "Range: 10V");
-
             if (meas_range == 2) strcpy(disp_msg, "Range: 100V");
 
             print_str(disp_msg, 2, 0, SMALL, 0);
@@ -282,9 +253,7 @@ void main_loop_content (void) {
             if (meas_range == 2) strcpy(disp_msg, "Ri=10M");
             else {
                 if (input_res == 0) strcpy(disp_msg, "Ri=1M");
-
                 if (input_res == 1) strcpy(disp_msg, "Ri=10M");
-
                 if (input_res == 2) strcpy(disp_msg, "Ri>1G");
             }
 
@@ -295,13 +264,9 @@ void main_loop_content (void) {
             print_str(meas_disp_arr, 0, 0, BIG, 0);
 
             if (meas_range == 0) strcpy(disp_msg, "Range: 1kOhm");
-
             if (meas_range == 1) strcpy(disp_msg, "Range: 10kOhm");
-
             if (meas_range == 2) strcpy(disp_msg, "Range: 100kOhm");
-
             if (meas_range == 3) strcpy(disp_msg, "Range: 1MOhm");
-
             if (meas_range == 4) strcpy(disp_msg, "Range: 10MOhm");
 
             print_str(disp_msg, 2, 0, SMALL, 0);
@@ -309,15 +274,10 @@ void main_loop_content (void) {
 
         if (meas_type == MEAS_DIO) {
             print_str(meas_disp_arr, 0, 0, BIG, 0);
-
             if (meas_range == 0) strcpy(disp_msg, "Range: 1mA");
-
             if (meas_range == 1) strcpy(disp_msg, "Range: 100uA");
-
             if (meas_range == 2) strcpy(disp_msg, "Range: 10uA");
-
             if (meas_range == 3) strcpy(disp_msg, "Range: 1uA");
-
             print_str(disp_msg, 2, 0, SMALL, 0);
         }
 
@@ -355,7 +315,6 @@ void main_loop_content (void) {
         } else if (meas_state == 1) {
             adc_in_arr[meas_cnt] = adc_raw_value;
             meas_cnt++;
-
             if (meas_cnt == avg_size) {
                 meas_state = 2;
                 meas_cnt = 0;
